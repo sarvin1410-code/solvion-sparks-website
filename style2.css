@@ -3176,8 +3176,9 @@ html:has(#products .product-card:nth-child(4):focus-within) {
     cursor: default;
     animation: spPopupAppear 0.3s ease;
 }
+/* SHOW POPUP */
 .sp-product-card:hover .sp-product-popup,
-.sp-product-card:focus-within .sp-product-popup {
+.sp-product-card:focus-visible .sp-product-popup {
     display: block;
     pointer-events: auto;
 }
@@ -3198,14 +3199,14 @@ html:has(#products .product-card:nth-child(4):focus-within) {
 
 /* DARK BACKDROP */
 .sp-product-card:hover::before,
-.sp-product-card:focus-within::before {
+.sp-product-card:focus-visible::before {
     content: "";
     position: fixed;
     inset: 0;
     background: rgba(3, 15, 30, 0.72);
     backdrop-filter: blur(3px);
     z-index: 1000;
-    pointer-events: auto;
+    pointer-events: none;
 }
 
 /* =====================================================
