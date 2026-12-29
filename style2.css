@@ -755,10 +755,18 @@ body {
     margin-bottom: 5px;
 }
 
-.contact-item p {
-    color: #26364d;
-    font-size: 16px;
-    line-height: 1.6;
+.contact-item p a.contact-email {
+    font-size: 21px;
+    font-weight: 800;
+    color: #e87513;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    display: inline-block;
+}
+
+.contact-item p a.contact-email:hover {
+    color: #153B78;
+    text-decoration: underline;
 }
 
 /* CONTACT FORM */
@@ -1649,13 +1657,16 @@ body {
     border-radius: 22px;
     box-shadow: 0 24px 70px rgba(0, 25, 55, .35);
     cursor: default;
-    animation: productPanelIn .24s ease both;
+    animation: none;
+}
+#products .product-card:hover .product-details,
+#products .product-card:focus .product-details,
+#products .product-card:focus-within .product-details {
+    display: grid;
+    pointer-events: auto;
 }
 
-#products .product-card:hover .product-details,
-#products .product-card:focus .product-details {
-    display: grid;
-}
+
 
 #products .product-detail-image {
     min-height: 0;
@@ -3165,12 +3176,12 @@ html:has(#products .product-card:nth-child(4):focus-within) {
     cursor: default;
     animation: spPopupAppear 0.3s ease;
 }
-
-/* SHOW POPUP ON HOVER OR KEYBOARD FOCUS */
 .sp-product-card:hover .sp-product-popup,
 .sp-product-card:focus-within .sp-product-popup {
     display: block;
+    pointer-events: auto;
 }
+
 
 /* POPUP ANIMATION */
 @keyframes spPopupAppear {
@@ -3186,14 +3197,15 @@ html:has(#products .product-card:nth-child(4):focus-within) {
 }
 
 /* DARK BACKDROP */
-body:has(.sp-product-card:hover)::before,
-body:has(.sp-product-card:focus-within)::before {
+.sp-product-card:hover::before,
+.sp-product-card:focus-within::before {
     content: "";
     position: fixed;
     inset: 0;
     background: rgba(3, 15, 30, 0.72);
     backdrop-filter: blur(3px);
     z-index: 1000;
+    pointer-events: auto;
 }
 
 /* =====================================================
@@ -3662,4 +3674,24 @@ body:has(.sp-product-card:focus-within)::before {
     .sp-product-card {
         height: 220px;
     }
+}
+.contact-item p a.contact-email {
+    font-size: 16px;
+    font-weight: 400;
+    color: #26364d;
+    text-decoration: none;
+    letter-spacing: normal;
+    display: inline;
+}
+
+.contact-item p a.contact-email:hover {
+    color: #26364d;
+    text-decoration: none;
+}.sp-product-card {
+    position: relative;
+    z-index: auto;
+}
+
+.sp-product-popup {
+    z-index: 1001;
 }
